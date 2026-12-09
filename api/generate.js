@@ -25,7 +25,7 @@ export default async function handler(req) {
         'x-api-key': apiKey,
         'anthropic-version': '2023-06-01',
       },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, model: 'claude-sonnet-5-5', thinking: { type: 'between_tools' }, temperature: undefined }),
     });
 
     const text = await response.text();
